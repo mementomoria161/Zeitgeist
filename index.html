@@ -16,14 +16,18 @@
     <link rel="preload" as="fetch" crossorigin href="components/footer.html">
     <link rel="preload" as="fetch" crossorigin href="components/databanner.html">
     <link rel="stylesheet" href="styles/fonts.css?v=2">
-    <link rel="stylesheet" href="styles/general.css?v=4">
-    <link rel="stylesheet" href="styles/components.css?v=5">
-    <script src="common.js"></script>
+    <link rel="stylesheet" href="styles/general.css?v=7">
+    <link rel="stylesheet" href="styles/components.css?v=15">
+    <script src="common.js?v=3"></script>
     <script>load_components(["header", "footer", "databanner"]);</script>
 </head>
 <body>
     <a class="skip-link" href="#content">Zum Inhalt springen</a>
-    <header id="header" class="site-header"></header>
+    <header id="header" class="site-header"><div class="nav-shell container">
+        <a href="#hero" class="brand" aria-label="zeitgeist Startseite"><img src="images/internal/logo.svg" alt="zeitgeist" class="brand-logo" width="2000" height="643"><img src="images/internal/icon.png" alt="" class="brand-icon" width="512" height="512"></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navbarMenu"><span></span><span></span><span></span></button>
+        <nav class="navbar" id="navbarMenu" aria-label="Hauptnavigation"><ul class="nav-links"><li><a href="#leistungen" class="nav-link">Unterstützung</a></li><li><a href="#arbeitsweise" class="nav-link">Arbeitsweise</a></li><li><a href="#vorgehen" class="nav-link">Themen</a></li></ul><a href="#anfrage" class="btn btn-nav">Erstgespräch <span aria-hidden="true">↗</span></a></nav>
+    </div></header>
 
     <main id="content">
         <section class="hero" id="hero" aria-labelledby="heroTitle">
@@ -31,18 +35,18 @@
             <div class="container hero-inner">
                 <p class="hero-kicker">Sparring · Projekte · Workshops <span>Nürnberg | überall</span></p>
 
-                <h1 class="hero-title" id="heroTitle" aria-label="Digitale Transformation. Business Intelligence. KI.">
-                    <span class="hero-line"><span>Digitale</span></span>
-                    <span class="hero-line"><span>Transfor&shy;mation.</span></span>
-                    <span class="hero-line"><span>Business Intelligence.</span></span>
-                    <span class="hero-line hero-line-outline"><span>KI.</span></span>
+                <h1 class="hero-title" id="heroTitle" aria-label="Aus digitalen Themen werden konkrete Vorhaben.">
+                    <span class="hero-line"><span>Aus digitalen</span></span>
+                    <span class="hero-line"><span>Themen werden</span></span>
+                    <span class="hero-line"><span>konkrete</span></span>
+                    <span class="hero-line"><span>Vorhaben.</span></span>
                 </h1>
 
                 <div class="hero-bottom">
-                    <p>Ich unterstütze Unternehmen dabei, Daten, Prozesse und neue Technologien sinnvoll einzusetzen.</p>
+                    <p>Gemeinsam Klarheit schaffen, eine Richtung entwickeln und in die Umsetzung kommen.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#anfrage">Erstgespräch vereinbaren <span aria-hidden="true">↘</span></a>
-                        <a class="btn btn-ghost" href="#vorgehen">Wie ich arbeite <span aria-hidden="true">↓</span></a>
+                        <a class="btn btn-ghost" href="#arbeitsweise">Wie ich arbeite <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
             </div>
@@ -59,121 +63,101 @@
             </div>
         </div>
 
-        <section class="manifesto" id="warum">
-            <div class="container">
-                <div class="manifesto-heading reveal">
-                    <p class="section-label">01 / Das Problem</p>
-                    <h2 class="display-heading">Kein Technologie-<br>problem.</h2>
-                </div>
-                <div class="manifesto-copy reveal">
-                    <p class="lead">Viele Unternehmen haben kein Technologieproblem. Sie haben ein Entscheidungsproblem.</p>
-                    <p>Digitale Transformation scheitert selten an Technologie. Sie scheitert häufig daran, Prioritäten zu setzen und die richtigen Maßnahmen auszuwählen.</p>
-                </div>
-
+        <section class="services" id="leistungen">
+            <div class="container services-intro reveal">
+                <h2 class="display-heading">Formate der Zusammenarbeit</h2>
             </div>
-
-            <div class="outcomes" aria-label="Unser Anspruch">
-                    <article class="outcome interactive-surface reveal">
-                        <span>01</span>
-                        <h3>Zu viele Tools.</h3>
+            <div class="service-grid">
+                    <article class="service-card service-card-paper interactive-surface reveal">
+                        <div class="service-top"><span>01</span><span>Für Austausch, Einordnung und neue Perspektiven</span></div>
+                        <h3>Sparring</h3>
+                        <ul class="service-points">
+                            <li>Ausgangslage und Fragestellung gemeinsam einordnen</li>
+                            <li>Perspektiven, Erfahrungen und neue Impulse einbringen</li>
+                            <li>Optionen diskutieren und priorisieren</li>
+                            <li>Einen sinnvollen nächsten Schritt herausarbeiten</li>
+                        </ul>
+                        <p class="service-example">Zum Beispiel bei Technologieentscheidungen, Priorisierung sowie Daten- und KI-Strategie.</p>
+                        <p class="service-result"><span>Ergebnis:</span> Klarheit über den nächsten sinnvollen Schritt.</p>
                     </article>
-                    <article class="outcome interactive-surface reveal">
-                        <span>02</span>
-                        <h3>Zu viele Daten.</h3>
+                    <article class="service-card service-card-red interactive-surface reveal">
+                        <div class="service-top"><span>02</span><span>Für Vorhaben, die in die Umsetzung kommen sollen</span></div>
+                        <h3>Projekte</h3>
+                        <ul class="service-points">
+                            <li>Ziele, Anforderungen und Rahmenbedingungen konkretisieren</li>
+                            <li>Ein umsetzbares Konzept und Vorgehen entwickeln</li>
+                            <li>Lösungen testen und weiterentwickeln</li>
+                            <li>Umsetzung bis zur Übergabe begleiten</li>
+                        </ul>
+                        <p class="service-example">Zum Beispiel für Reporting- und Dashboard-Konzepte, KPI-Systeme oder Prozessdigitalisierung.</p>
+                        <p class="service-result"><span>Ergebnis:</span> Ein Vorhaben, das messbar weiterbringt.</p>
                     </article>
-                    <article class="outcome interactive-surface reveal">
-                        <span>03</span>
-                        <h3>Zu viele Möglichkeiten.</h3>
-                        <p>Zu wenig Klarheit darüber, was wirklich relevant ist.</p>
+                    <article class="service-card service-card-gray interactive-surface reveal">
+                        <div class="service-top"><span>03</span><span>Für gemeinsames Arbeiten an einem konkreten Thema</span></div>
+                        <h3>Workshops</h3>
+                        <ul class="service-points">
+                            <li>Relevante Menschen und Perspektiven zusammenbringen</li>
+                            <li>Ausgangslage, Ziele und offene Fragen gemeinsam schärfen</li>
+                            <li>Ideen und Optionen strukturiert diskutieren</li>
+                            <li>Ergebnisse in einen gemeinsamen Fahrplan überführen</li>
+                        </ul>
+                        <p class="service-example">Zum Beispiel zu Business Intelligence, KI im Alltag oder datenbasierten Entscheidungen.</p>
+                        <p class="service-result"><span>Ergebnis:</span> Ein gemeinsamer Fahrplan, der von den Beteiligten getragen wird.</p>
                     </article>
             </div>
         </section>
 
-        <section class="services" id="leistungen">
+        <section class="card-index" id="arbeitsweise">
             <div class="container">
-                <div class="services-intro reveal">
-                    <p class="section-label">02 / Wobei ich unterstütze</p>
-                    <h2 class="display-heading">Drei Arten der Zusammenarbeit.</h2>
+                <div class="card-index-intro reveal">
+                    <h2 class="display-heading">Ein klarer Prozess, der sich am Thema orientiert</h2>
+                    <p>Wir arbeiten mit den Menschen, die das Thema kennen, entscheiden und später damit arbeiten. So entsteht aus einem Anliegen ein Vorhaben, das fachlich sinnvoll und im Alltag tragfähig ist.</p>
                 </div>
 
-            </div>
+                <div class="process-tabs reveal" role="tablist" aria-label="Beratungsprozess">
+                    <button type="button" role="tab" id="process-tab-understand" aria-selected="true" aria-controls="process-panel-understand" data-process-tab="understand"><span>01</span> Verstehen</button>
+                    <button type="button" role="tab" id="process-tab-focus" aria-selected="false" aria-controls="process-panel-focus" data-process-tab="focus"><span>02</span> Fokussieren</button>
+                    <button type="button" role="tab" id="process-tab-shape" aria-selected="false" aria-controls="process-panel-shape" data-process-tab="shape"><span>03</span> Gestalten</button>
+                    <button type="button" role="tab" id="process-tab-anchor" aria-selected="false" aria-controls="process-panel-anchor" data-process-tab="anchor"><span>04</span> Verankern</button>
+                </div>
 
-            <div class="service-grid">
-                    <article class="service-card service-card-paper interactive-surface reveal">
-                        <div class="service-top"><span>01</span><span>Für Geschäftsführer, Führungskräfte und Projektverantwortliche</span></div>
-                        <h3>Sparring</h3>
-                        <p>Zweite Meinung &amp; externer Blick zu Technologieentscheidungen.<br>Priorisierung von Digitalisierungsinitiativen.<br>Einordnung von KI-Anwendungsfällen.<br>Diskussion von BI- und Datenstrategien.</p>
-                        <p class="service-result">Wenn nicht klar ist, was der nächste richtige Schritt ist, hilft oft ein Gespräch mehr als ein großes Projekt.</p>
-                    </article>
-                    <article class="service-card service-card-red interactive-surface reveal">
-                        <div class="service-top"><span>02</span><span>Für klar definierte Herausforderungen</span></div>
-                        <h3>Projekte</h3>
-                        <p>Zum Beispiel:<br>Reporting- und Dashboard-Konzepte.<br>KPI-Systeme.<br>Prozessdigitalisierung.<br>Automatisierungspotenziale.<br>Einführung datengetriebener Arbeitsweisen.</p>
-                        <p class="service-result">Der Fokus liegt auf Lösungen, die tatsächlich genutzt werden.</p>
-                    </article>
-                    <article class="service-card service-card-gray interactive-surface reveal">
-                        <div class="service-top"><span>03</span><span>Für Teams und Fachbereiche</span></div>
-                        <h3>Workshops</h3>
-                        <p>Beispiele:<br>Einführung in Business Intelligence.<br>KI im Unternehmensalltag.<br>Datengetriebene Entscheidungen.<br>Digitale Transformation in konkrete Projekte übersetzen.</p>
-                        <p class="service-result">Ziel ist gemeinsames Verständnis und konkrete nächste Schritte.</p>
-                    </article>
+                <div class="process-card interactive-surface reveal" id="process-panel-understand" role="tabpanel" aria-labelledby="process-tab-understand" data-process-panel="understand">
+                    <div><h3>Das Thema gemeinsam einordnen</h3><p>Wir klären Ausgangslage, Beteiligte und Erwartungen. So entsteht ein gemeinsames Verständnis dafür, worum es geht und was gerade wirklich gebraucht wird.</p></div>
+                </div>
+                <div class="process-card interactive-surface" id="process-panel-focus" role="tabpanel" aria-labelledby="process-tab-focus" data-process-panel="focus" hidden>
+                    <div><h3>Ziele und Prioritäten sortieren</h3><p>Wir bringen Ziele, Optionen und Prioritäten zusammen. So wird aus unterschiedlichen Perspektiven eine gemeinsame Richtung, in der Entscheidungen nachvollziehbar werden.</p></div>
+                </div>
+                <div class="process-card interactive-surface" id="process-panel-shape" role="tabpanel" aria-labelledby="process-tab-shape" data-process-panel="shape" hidden>
+                    <div><h3>Ein konkretes Vorgehen entwickeln</h3><p>Wir entwickeln ein Konzept, eine Lösung oder einen Workshop, der fachlich, technisch und organisatorisch zu Ihrem Kontext passt.</p></div>
+                </div>
+                <div class="process-card interactive-surface" id="process-panel-anchor" role="tabpanel" aria-labelledby="process-tab-anchor" data-process-panel="anchor" hidden>
+                    <div><h3>Damit im Alltag weitergearbeitet werden kann</h3><p>Wir halten fest, was entschieden wurde, befähigen die Beteiligten und machen die nächsten Schritte so konkret, dass daran weitergearbeitet werden kann.</p></div>
+                </div>
             </div>
         </section>
 
         <section class="process" id="vorgehen">
             <div class="container">
                 <div class="process-heading reveal">
-                    <p class="section-label">03 / Themenschwerpunkte</p>
-                    <h2 class="display-heading">Die richtigen Entscheidungen zur richtigen Zeit.</h2>
+                    <h2 class="display-heading">Die richtigen Ent&shy;scheidungen zur richtigen Zeit</h2>
                     <p>Pragmatismus statt Buzzwords. Fokus auf konkrete Probleme.</p>
                 </div>
-
                 <ol class="process-list">
-                    <li class="process-step interactive-surface reveal">
-                        <span class="step-number">01</span>
-                        <div><h3>Business Intelligence</h3><p>Die meisten Unternehmen besitzen mehr Daten als Erkenntnisse. Business Intelligence bedeutet nicht mehr Reports. Business Intelligence bedeutet bessere Entscheidungen.</p></div>
-                    </li>
-                    <li class="process-step interactive-surface reveal">
-                        <span class="step-number">02</span>
-                        <div><h3>Digitale Transformation</h3><p>Nicht jede Aufgabe benötigt neue Software. Oft reicht es, bestehende Prozesse neu zu denken und sinnvoll zu digitalisieren.</p></div>
-                    </li>
-                    <li class="process-step interactive-surface reveal">
-                        <span class="step-number">03</span>
-                        <div><h3>KI und Automatisierung</h3><p>KI ist kein Selbstzweck. Die entscheidende Frage lautet: Wo erzeugt sie echten Mehrwert?</p></div>
-                    </li>
-                    <li class="process-step interactive-surface reveal">
-                        <span class="step-number">04</span>
-                        <div><h3>Wie ich arbeite</h3><p>Verständliche Kommunikation. Umsetzung statt Präsentationen. Direkte Zusammenarbeit.</p></div>
-                    </li>
+                    <li class="process-step interactive-surface reveal"><span class="step-number">01</span><div><h3>Business Intelligence</h3><p>Die meisten Unternehmen besitzen mehr Daten als Erkenntnisse. Business Intelligence bedeutet nicht mehr Reports. Business Intelligence bedeutet bessere Entscheidungen.</p></div></li>
+                    <li class="process-step interactive-surface reveal"><span class="step-number">02</span><div><h3>Digitale Transfor&shy;mation</h3><p>Nicht jede Aufgabe benötigt neue Software. Oft reicht es, bestehende Prozesse neu zu denken und sinnvoll zu digitalisieren.</p></div></li>
+                    <li class="process-step interactive-surface reveal"><span class="step-number">03</span><div><h3>KI und Automati&shy;sierung</h3><p>Entscheidend ist nicht, was KI theoretisch kann, sondern welche Aufgaben sie verlässlich besser, schneller oder einfacher macht.</p></div></li>
                 </ol>
             </div>
         </section>
 
-        <section class="fit" id="fuer-wen">
-            <div class="container fit-grid">
-                <div class="fit-heading reveal">
-                    <p class="section-label">04 / Über Zeitgeist</p>
-                    <h2 class="display-heading">Technologie verändert sich schneller als Unternehmen.</h2>
-                    <p class="fit-lead">Die Herausforderung besteht nicht darin, jeden Trend mitzugehen.</p>
-                </div>
-                <div class="fit-scenarios">
-                    <p class="interactive-surface reveal"><span>→</span> Die Herausforderung besteht darin, die richtigen Entscheidungen zur richtigen Zeit zu treffen.</p>
-                    <p class="interactive-surface reveal"><span>→</span> Genau dabei unterstütze ich.</p>
-                    <p class="interactive-surface reveal"><span>→</span> Für mittelständische Unternehmen, Wachstumsunternehmen, Geschäftsführungen und Fachbereiche mit hohem Reporting- oder Analysebedarf.</p>
-                </div>
-            </div>
-            <div class="honesty-band">
-                <div class="container">
-                    <p>KI ist kein Selbstzweck.</p>
-                    <span>Die entscheidende Frage lautet: Wo erzeugt sie echten Mehrwert?</span>
-                </div>
-            </div>
+        <section class="closing-statement" aria-label="Haltung">
+            <div class="container"><p>Relevanz schlägt Hype. Technologie muss Wirkung zeigen.</p></div>
         </section>
 
         <section class="request" id="anfrage">
             <div class="container request-grid">
                 <div class="request-intro reveal">
-                    <p class="section-label">05 / Erstgespräch</p>
+                    <p class="section-label"><span class="diamond-marker" aria-hidden="true"></span>04 / Erstgespräch</p>
                     <h2>Sie möchten ein Thema diskutieren oder ein konkretes Vorhaben angehen?</h2>
                     <p>Dann lassen Sie uns sprechen.</p>
                     <div class="request-note">
@@ -235,7 +219,11 @@
         </section>
     </main>
 
-    <footer id="footer" class="site-footer"></footer>
+    <footer id="footer" class="site-footer"><div class="container footer-grid">
+        <div class="footer-brand"><img src="images/internal/wortmarke.svg" alt="zeitgeist" class="footer-wordmark" width="2650" height="1000"></div>
+        <p class="footer-statement">Die richtigen Entscheidungen<br>zur richtigen Zeit.</p>
+        <div class="footer-meta"><div class="footer-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div><p>© <span id="currentYear"></span> zeitgeist<br>Digitale Transformation, BI &amp; KI.</p></div>
+    </div></footer>
 
     <!-- Cookie/Data Banner Section (Dynamically Loaded) -->
     <aside id="databanner" class="databanner" aria-label="Cookie-Einstellungen"></aside>

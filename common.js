@@ -10,7 +10,10 @@ function load_components(components) {
             if (!target) return;
 
             try {
-                const response = await fetch(`components/${component}.html`);
+                // Components define the persistent header and footer. A small
+                // version parameter prevents an old browser cache from hiding
+                // a current navigation or footer after a site update.
+                const response = await fetch(`components/${component}.html?v=2`);
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 target.innerHTML = await response.text();
             } catch (error) {
@@ -34,6 +37,7 @@ function init() {
     init_cookies();
     init_scroll_reveal();
     init_scroll_spy();
+    init_process_tabs();
     init_join_form();
 }
 
@@ -81,7 +85,9 @@ function init_header() {
     const hero = document.querySelector(".hero");
     const setHeaderState = () => {
         const heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 0;
-        const isVisible = !isHomePage || window.scrollY >= heroEnd - 1;
+        // Reveal the compact navigation as the hero leaves the viewport — not
+        // only after its last pixel has scrolled away.
+        const isVisible = !isHomePage || window.scrollY >= heroEnd - Math.min(96, window.innerHeight * 0.12);
         header.classList.toggle("is-visible", isVisible);
         header.classList.toggle("scrolled", isVisible);
         header.setAttribute("aria-hidden", String(!isVisible));
@@ -134,6 +140,31 @@ function init_scroll_spy() {
     }, { rootMargin: "-25% 0px -65%", threshold: 0 });
 
     sections.forEach((section) => observer.observe(section));
+}
+
+function init_process_tabs() {
+    const tabs = [...document.querySelectorAll("[data-process-tab]")];
+    const panels = [...document.querySelectorAll("[data-process-panel]")];
+    if (!tabs.length || !panels.length) return;
+
+    const selectTab = (tab) => {
+        const selected = tab.dataset.processTab;
+        tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        panels.forEach((panel) => {
+            panel.hidden = panel.dataset.processPanel !== selected;
+        });
+    };
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (event) => {
+            if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            tabs[nextIndex].focus();
+            selectTab(tabs[nextIndex]);
+        });
+    });
 }
 
 function init_cookies() {

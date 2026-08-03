@@ -112,35 +112,13 @@ a {
     box-shadow: 0 0 0 5px var(--ink);
 }
 
-.section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin: 0 0 2rem;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    line-height: 1;
-    text-transform: uppercase;
-    font-family: "Geist Mono", monospace;
-}
-
-.section-label::before {
-    width: 10px;
-    height: 10px;
-    border: 2px solid currentColor;
-    background: var(--red);
-    content: "";
-    transform: rotate(45deg);
-}
-
 .display-heading {
     margin: 0;
     max-width: 13ch;
-    font-size: clamp(3.6rem, 7.7vw, 8.4rem);
-    font-weight: 900;
-    letter-spacing: -0.065em;
-    line-height: 0.84;
+    font-size: clamp(2.8rem, 5.4vw, 6rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
     text-transform: uppercase;
 }
 
@@ -259,7 +237,7 @@ a {
     }
 
     .display-heading {
-        font-size: clamp(3.15rem, 15vw, 5.5rem);
+        font-size: clamp(2.5rem, 11.5vw, 4.3rem);
     }
 
     .legal-content {
